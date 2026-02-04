@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire Animé Moderne</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+       
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+       
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+       
+        .header {
+            background: linear-gradient(to right, #4a6fc7, #6a11cb);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+       
+        .header h2 {
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+       
+        .header p {
+            opacity: 0.9;
+        }
+       
+        .header-icon {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            font-size: 80px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+       
+        .form-container {
+            padding: 40px;
+        }
+       
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            animation-fill-mode: backwards;
+        }
+       
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+       
+        .form-group:nth-child(1) { animation-delay: 0.2s; }
+        .form-group:nth-child(2) { animation-delay: 0.3s; }
+        .form-group:nth-child(3) { animation-delay: 0.4s; }
+        .form-group:nth-child(4) { animation-delay: 0.5s; }
+        .form-group:nth-child(5) { animation-delay: 0.6s; }
+       
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #333;
+            font-size: 16px;
+        }
+       
+        .input-with-icon {
+            position: relative;
+        }
+       
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6a11cb;
+        }
+       
+        input, textarea, select {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e6e6e6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+       
+        input:focus, textarea:focus, select:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+            transform: translateY(-2px);
+        }
+       
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+       
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+       
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+       
+        button {
+            background: linear-gradient(to right, #4a6fc7, #6a11cb);
+            color: white;
+            border: none;
+            padding: 18px 20px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+       
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.6);
+        }
+       
+        button:active {
+            transform: translateY(0);
+        }
+       
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+       
+        .success-message {
+            background-color: #2ecc71;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 25px;
+            display: none;
+            animation: popIn 0.5s ease-out;
+        }
+       
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+       
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+       
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        .facebook { background-color: #3b5998; }
+        .google { background-color: #dd4b39; }
+        .twitter { background-color: #1da1f2; }
+       
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+       
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+       
+        .footer a {
+            color: #6a11cb;
+            text-decoration: none;
+        }
+       
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+           
+            .form-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-paper-plane header-icon"></i>
+            <h2>Contactez-Nous</h2>
+            <p>Remplissez le formulaire et nous vous répondrons sous 24h</p>
+        </div>
+       
+        <div class="form-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" placeholder="Votre nom et prénom">
+                    </div>
+                    <div class="error" id="nameError">Veuillez entrer votre nom</div>
+                </div>
+               
+                <div class="form-group">
+                    <label for="email">Adresse email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="exemple@email.com">
+                    </div>
+                    <div class="error" id="emailError">Veuillez entrer une adresse email valide</div>
+                </div>
+               
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="Votre numéro de téléphone">
+                    </div>
+                </div>
+               
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-tag"></i>
+                        <select id="subject">
+                            <option value="">Livraison</option>
+                            <option value="question">Question</option>
+                            <option value="support">Clarification sur une recette</option>
+                        </select>
+                    </div>
+                    <div class="error" id="subjectError">Veuillez sélectionner un sujet</div>
+                </div>
+               
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-comment"></i>
+                        <textarea id="message" placeholder="Décrivez votre demande en détail..."></textarea>
+                    </div>
+                    <div class="error" id="messageError">Veuillez entrer un message</div>
+                </div>
+               
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">S'inscrire à la newsletter pour recevoir nos actualités</label>
+                    </div>
+                </div>
+               
+                <button type="submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+               
+                <div class="social-login">
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+            </form>
+           
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Votre message a été envoyé avec succès !
+            </div>
+           
+            <div class="footer">
+                <p>En soumettant ce formulaire, vous acceptez notre <a href="#">politique de confidentialité</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
